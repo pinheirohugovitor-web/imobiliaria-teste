@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Imóveis Teste</title>
+<meta name="claude:search" content="Site de demonstração de uma imobiliária fictícia, com imóveis ilustrados. Permite filtrar, favoritar, ver fotos, simular financiamento e pedir visita.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="imobt.css">
+</head>
+<body>
+<div class="w">
+<nav><b>🏡 Imóveis Teste</b><span><a href="#imoveis">Imóveis</a><a href="#simular">Simulador</a><a href="#contato">Contato</a></span></nav>
+
+<header>
+<h1>Encontre a casa onde a luz fica acesa pra você.</h1>
+<p style="margin:12px 0 22px;color:var(--mut)">Casas, apartamentos e coberturas para comprar no litoral e na capital. Arraste o sol para ver a rua anoitecer.</p>
+<div class="hero">
+<svg id="rua" viewBox="0 0 1000 340" role="img" aria-label="Rua ilustrada com casas"></svg>
+<div class="hc">☀️<input type="range" id="hora" min="0" max="100" value="15" aria-label="Horário do dia">🌙<button class="p" onclick="location.hash='imoveis'">Ver imóveis</button></div>
+</div>
+</header>
+
+<section id="imoveis">
+<h2>Imóveis à venda</h2>
+<div class="f">
+<input id="q" placeholder="Buscar bairro ou nome" aria-label="Buscar">
+<select id="tipo" aria-label="Tipo"><option value="">Todos os tipos</option><option>Casa</option><option>Apartamento</option><option>Cobertura</option></select>
+<select id="cid" aria-label="Cidade"><option value="">Todas as cidades</option><option>São Paulo</option><option>Santos</option><option>Itanhaém</option></select>
+<select id="qt" aria-label="Quartos"><option value="0">Quartos</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option><option value="4">4 ou mais</option></select>
+<select id="ord" aria-label="Ordenar"><option value="">Destaques</option><option value="1">Menor preço</option><option value="-1">Maior preço</option></select>
+</div>
+<label>Preço máximo: <b id="pv"></b><input type="range" id="max" min="300000" max="3000000" step="50000" value="3000000"></label>
+<div class="row"><button id="fav" aria-pressed="false">♡ Só favoritos</button><button onclick="limpar()">Limpar filtros</button><small id="n" style="align-self:center"></small></div>
+<div class="grid" id="lista"></div>
+</section>
+
+<section id="simular" class="two">
+<div class="box">
+<h2>Simule o financiamento</h2>
+<label>Valor do imóvel (R$)<input type="number" id="v" value="650000" min="50000"></label>
+<label>Entrada: <b id="ev"></b><input type="range" id="e" min="10" max="80" value="20"></label>
+<label>Prazo: <b id="av"></b><input type="range" id="an" min="5" max="35" value="30"></label>
+<div class="price" id="parc"></div>
+<small>Tabela Price com juros ilustrativos de 10,5% ao ano, sem seguros e taxas.</small>
+</div>
+<form class="box" id="contato">
+<h2>Agende uma visita</h2>
+<label>Nome<input name="nome" required></label>
+<label>Telefone<input name="tel" type="tel" required pattern="[0-9 ()+\-]{8,}" title="Informe DDD e número"></label>
+<label>Imóvel<select id="sel" name="imovel"></select></label>
+<label>Data<input type="date" name="data" required></label>
+<button class="p">Agendar visita</button>
+<p id="ok" role="status"></p>
+</form>
+</section>
+<footer>Imóveis Teste — site de demonstração. Imóveis, preços e imagens são fictícios.</footer>
+</div>
+<dialog id="d"></dialog>
+<div id="toast" role="status"></div>
+<script src="imobt.js"></script>
+</body>
+</html>
